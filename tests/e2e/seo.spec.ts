@@ -67,3 +67,11 @@ test("case study has its own canonical URL", async ({ page }) => {
     "https://ivanpesic.net/projects/fullseat",
   );
 });
+
+test("site icon is declared and served", async ({ page, request }) => {
+  await page.goto("/");
+  const href = await page.locator('link[rel="icon"]').first().getAttribute("href");
+  expect(href).toBeTruthy();
+  const res = await request.get(href!);
+  expect(res.status()).toBe(200);
+});
