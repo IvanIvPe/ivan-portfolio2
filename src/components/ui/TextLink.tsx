@@ -3,7 +3,8 @@ import type { ReactNode } from "react";
 type TextLinkProps = {
   href: string;
   external?: boolean;
-  download?: boolean;
+  /** true, or a file name for the saved download. */
+  download?: boolean | string;
   children: ReactNode;
 };
 
@@ -11,7 +12,7 @@ export function TextLink({ href, external = false, download = false, children }:
   return (
     <a
       href={href}
-      download={download || undefined}
+      download={download === false ? undefined : download}
       {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
       className="text-accent underline decoration-1 underline-offset-4 hover:text-ink"
     >
