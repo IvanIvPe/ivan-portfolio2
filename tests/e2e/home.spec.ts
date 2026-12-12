@@ -45,3 +45,38 @@ test("banned phrases are absent", async ({ page }) => {
     expect(text).not.toContain(banned);
   }
 });
+
+test("client work has five entries and no links or images", async ({ page }) => {
+  await page.goto("/");
+  const section = page.locator("#client-work");
+  await expect(section.locator("article")).toHaveCount(5);
+  await expect(section.locator("a")).toHaveCount(0);
+  await expect(section.locator("img")).toHaveCount(0);
+});
+
+test("FullSeat is featured with case study link and no repo link", async ({ page }) => {
+  await page.goto("/");
+  const fullseat = page.locator("#projects article", { hasText: "FullSeat" });
+  await expect(fullseat.getByRole("link", { name: "Read the case study" })).toHaveAttribute(
+    "href",
+    "/projects/fullseat",
+  );
+  await expect(fullseat.locator('a[href*="github.com"]')).toHaveCount(0);
+});
+
+test("selected projects link to GitHub", async ({ page }) => {
+  await page.goto("/");
+  for (const name of ["Car Store", "Watch Shop", "SpaceX Explorer"]) {
+    const article = page.locator("#projects article", { hasText: name });
+    await expect(article.locator('a[href^="https://github.com/IvanIvPe/"]')).toHaveCount(1);
+  }
+});
+
+test("other projects render as a compact list", async ({ page }) => {
+  await page.goto("/");
+  const list = page.getByRole("list", { name: "Other projects" });
+  await expect(list.getByRole("listitem")).toHaveCount(6);
+  await expect(
+    page.locator("#projects").getByRole("link", { name: /All projects on GitHub/ }),
+  ).toHaveAttribute("href", "https://github.com/IvanIvPe");
+});
