@@ -5,13 +5,18 @@ import Link from "next/link";
 import { TagList } from "@/components/ui/Tag";
 import { TextLink } from "@/components/ui/TextLink";
 import { fullseatCaseStudy as cs } from "@/content/fullseat";
-import { site } from "@/lib/site";
+import { sharedOpenGraph, site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "FullSeat case study",
   description: cs.summary,
   alternates: { canonical: "/projects/fullseat" },
-  openGraph: { url: "/projects/fullseat", title: "FullSeat case study", description: cs.summary },
+  openGraph: {
+    ...sharedOpenGraph,
+    url: "/projects/fullseat",
+    title: "FullSeat case study",
+    description: cs.summary,
+  },
 };
 
 function Block({ label, children }: { label: string; children: React.ReactNode }) {

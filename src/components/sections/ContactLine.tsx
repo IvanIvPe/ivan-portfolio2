@@ -18,7 +18,7 @@ export function ContactLine() {
         </TextLink>
       </li>
       <li>
-        <TextLink href={site.cvPath} download>
+        <TextLink href={site.cvPath} download={site.cvFileName}>
           CV (PDF)
         </TextLink>
       </li>

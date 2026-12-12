@@ -45,3 +45,23 @@ test("no light flash in dark preference", async ({ page }) => {
   const bg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
   expect(bg).toBe("rgb(28, 26, 23)");
 });
+
+test("section links stay visible on a phone", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/");
+  const header = page.getByRole("banner");
+  for (const name of ["Work", "Projects", "About"]) {
+    await expect(header.getByRole("link", { name, exact: true })).toBeVisible();
+  }
+});
+
+test("CV links download under a descriptive file name", async ({ page }) => {
+  await page.goto("/");
+  await expect(
+    page.getByRole("banner").getByRole("link", { name: "CV", exact: true }),
+  ).toHaveAttribute("download", "Ivan-Pesic-CV.pdf");
+  await expect(page.locator("#contact").getByRole("link", { name: "CV (PDF)" })).toHaveAttribute(
+    "download",
+    "Ivan-Pesic-CV.pdf",
+  );
+});

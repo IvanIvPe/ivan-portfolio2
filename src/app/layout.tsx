@@ -7,7 +7,7 @@ import { SkipLink } from "@/components/layout/SkipLink";
 import { ThemeProvider } from "@/components/layout/ThemeProvider";
 import { profile } from "@/content/profile";
 import { fontVariables } from "@/lib/fonts";
-import { site } from "@/lib/site";
+import { sharedOpenGraph, site } from "@/lib/site";
 import "@/styles/globals.css";
 
 export const metadata: Metadata = {
@@ -15,14 +15,11 @@ export const metadata: Metadata = {
   title: { default: `${site.name}, Frontend Developer`, template: `%s · ${site.name}` },
   description: profile.headline,
   authors: [{ name: site.name, url: site.url }],
-  alternates: { canonical: "/" },
   openGraph: {
-    type: "website",
+    ...sharedOpenGraph,
     url: site.url,
-    siteName: site.name,
     title: `${site.name}, Frontend Developer`,
     description: profile.headline,
-    locale: "en_US",
   },
   twitter: { card: "summary_large_image" },
 };
