@@ -16,7 +16,9 @@ export const metadata: Metadata = {
     url: "/projects/fullseat",
     title: "FullSeat case study",
     description: cs.summary,
+    images: ["/opengraph-image"],
   },
+  twitter: { card: "summary_large_image", images: ["/opengraph-image"] },
 };
 
 function Block({ label, children }: { label: string; children: React.ReactNode }) {

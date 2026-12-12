@@ -16,7 +16,7 @@
     "lint": "eslint",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "next typegen && tsc --noEmit",
     "test:unit": "vitest run --passWithNoTests",
     "test:e2e": "playwright test",
     "test": "pnpm test:unit && pnpm test:e2e"
