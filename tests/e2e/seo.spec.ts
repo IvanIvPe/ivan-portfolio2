@@ -75,3 +75,18 @@ test("site icon is declared and served", async ({ page, request }) => {
   const res = await request.get(href!);
   expect(res.status()).toBe(200);
 });
+
+test("404 page declares no canonical URL", async ({ page }) => {
+  await page.goto("/does-not-exist");
+  await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
+});
+
+test("case study keeps the shared Open Graph fields", async ({ page }) => {
+  await page.goto("/projects/fullseat");
+  await expect(page.locator('meta[property="og:site_name"]')).toHaveAttribute(
+    "content",
+    "Ivan Pešić",
+  );
+  await expect(page.locator('meta[property="og:type"]')).toHaveAttribute("content", "website");
+  await expect(page.locator('meta[property="og:locale"]')).toHaveAttribute("content", "en_US");
+});
