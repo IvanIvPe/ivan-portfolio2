@@ -45,11 +45,11 @@ leading with student projects while the real work experience is missing.
 
 ## 3. Approaches considered
 
-| Approach                            | Trade-off                                                                                       | Decision                                                 |
-| ----------------------------------- | ----------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
-| **Next.js + TypeScript + Tailwind** | Same stack Ivan uses at work and is hiring for; the repo doubles as a code sample. Slightly heavier than needed for a text site. | **Chosen** by Ivan.                                       |
-| Astro + MDX                         | Lightest and fastest for a text site; Ivan knows it. Does not show React/Next skills.            | Rejected.                                                |
-| Plain HTML/CSS                      | Shows nothing of what he sells; harder to maintain.                                             | Rejected.                                                |
+| Approach                            | Trade-off                                                                                                                        | Decision            |
+| ----------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- | ------------------- |
+| **Next.js + TypeScript + Tailwind** | Same stack Ivan uses at work and is hiring for; the repo doubles as a code sample. Slightly heavier than needed for a text site. | **Chosen** by Ivan. |
+| Astro + MDX                         | Lightest and fastest for a text site; Ivan knows it. Does not show React/Next skills.                                            | Rejected.           |
+| Plain HTML/CSS                      | Shows nothing of what he sells; harder to maintain.                                                                              | Rejected.           |
 
 ## 4. Content
 
@@ -83,13 +83,13 @@ Source: Ivan's LinkedIn profile (read 2026-12-11) and his GitHub. All copy in En
 
 No client names, no screenshots, no links.
 
-| Project                     | What it is                                                                                         | Ivan's role                                                       |
-| --------------------------- | -------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| Project                     | What it is                                                                                                         | Ivan's role                                                        |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------ |
 | Fleet maintenance platform  | Truck/trailer maintenance for a US trucking company: PM scheduling, DOT inspections, work orders, parts and costs. | Built the complete frontend with one other developer, all modules. |
-| Transport management system | TMS for a European logistics company.                                                              | Built load cost and tour cost calculators; features and fixes.    |
-| Online booking platform     | Bilingual (SR/EN) platform to find and book salons, restaurants, services by location; business sign-up flow. | Frontend, shared with the team.                                   |
-| Software company website    | Agency site: services, industries, case studies, consultation booking.                            | Frontend, shared with the team.                                   |
-| Coworking space website     | Membership plans, workspaces, community events.                                                    | Frontend, shared with the team.                                   |
+| Transport management system | TMS for a European logistics company.                                                                              | Built load cost and tour cost calculators; features and fixes.     |
+| Online booking platform     | Bilingual (SR/EN) platform to find and book salons, restaurants, services by location; business sign-up flow.      | Frontend, shared with the team.                                    |
+| Software company website    | Agency site: services, industries, case studies, consultation booking.                                             | Frontend, shared with the team.                                    |
+| Coworking space website     | Membership plans, workspaces, community events.                                                                    | Frontend, shared with the team.                                    |
 
 All: React / Next.js / TypeScript.
 
@@ -156,8 +156,8 @@ Direction: **"a well-set document"**, like a printed CV or a magazine article, n
   details.
 - **Colour (dark, "night paper"):** warm dark grey-brown background (around `#1C1A17`), paper-tone
   text, a lighter green accent that passes contrast. Follows the system setting, with a toggle.
-- **Type:** headings in *Newsreader* (serif); body in *IBM Plex Sans*; dates, stack tags and labels
-  in *IBM Plex Mono*. Self-hosted through `next/font`.
+- **Type:** headings in _Newsreader_ (serif); body in _IBM Plex Sans_; dates, stack tags and labels
+  in _IBM Plex Mono_. Self-hosted through `next/font`.
 - **Layout:** one narrow reading column (around 680px text) with a left margin column for dates
   and labels, like a CV. Sections separated by thin rules and small uppercase mono labels. On
   mobile the margin column folds above each entry.
