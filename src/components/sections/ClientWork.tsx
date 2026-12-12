@@ -7,7 +7,7 @@ export function ClientWork() {
   return (
     <Section id="client-work" label="Client work">
       <p className="-mt-4 max-w-[680px] text-sm leading-relaxed text-muted">
-        Projects for clients in the US and Europe. Client names and screens stay private.
+        Projects I worked on for clients. Client names and screens stay private.
       </p>
       {clientWork.map((project) => (
         <Entry key={project.id} title={project.name} aside="Client project">

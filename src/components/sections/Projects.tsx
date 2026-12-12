@@ -10,6 +10,10 @@ import { site } from "@/lib/site";
 const featured = projects.filter((p) => p.tier === "featured");
 const selected = projects.filter((p) => p.tier === "selected");
 const other = projects.filter((p) => p.tier === "other");
+const otherYears = other.map((p) => p.year);
+const firstYear = Math.min(...otherYears);
+const lastYear = Math.max(...otherYears);
+const otherRange = firstYear === lastYear ? `${firstYear}` : `${firstYear} – ${lastYear}`;
 
 export function Projects() {
   return (
@@ -54,7 +58,7 @@ export function Projects() {
         </Entry>
       ))}
 
-      <Entry title="Also built" aside="2024 – 2025">
+      <Entry title="Also built" aside={otherRange}>
         <ul
           aria-label="Other projects"
           className="mt-4 max-w-[680px] divide-y divide-rule border-y border-rule"

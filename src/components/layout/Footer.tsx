@@ -5,7 +5,7 @@ export function Footer() {
     <footer className="border-t border-rule">
       <div className="mx-auto flex max-w-[880px] flex-col gap-2 px-5 py-8 font-mono text-xs text-muted sm:flex-row sm:justify-between">
         <p>
-          © 2026 {site.name} · {site.location}
+          © {site.name} · {site.location}
         </p>
         <p className="flex gap-4">
           <a href={`mailto:${site.email}`} className="hover:text-ink">
