@@ -90,3 +90,17 @@ test("case study keeps the shared Open Graph fields", async ({ page }) => {
   await expect(page.locator('meta[property="og:type"]')).toHaveAttribute("content", "website");
   await expect(page.locator('meta[property="og:locale"]')).toHaveAttribute("content", "en_US");
 });
+
+for (const path of ["/", "/projects/fullseat"]) {
+  test(`${path} shares a preview image`, async ({ page }) => {
+    await page.goto(path);
+    await expect(page.locator('meta[property="og:image"]').first()).toHaveAttribute(
+      "content",
+      /\/opengraph-image/,
+    );
+    await expect(page.locator('meta[name="twitter:image"]').first()).toHaveAttribute(
+      "content",
+      /\/opengraph-image/,
+    );
+  });
+}
