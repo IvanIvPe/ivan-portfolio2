@@ -80,3 +80,45 @@ test("other projects render as a compact list", async ({ page }) => {
     page.locator("#projects").getByRole("link", { name: /All projects on GitHub/ }),
   ).toHaveAttribute("href", "https://github.com/IvanIvPe");
 });
+
+test("about lists nine certifications grouped by issuer", async ({ page }) => {
+  await page.goto("/");
+  const about = page.locator("#about");
+  for (const issuer of ["Anthropic", "Red Hat", "IBM"]) {
+    await expect(about.getByRole("heading", { name: issuer, exact: true })).toBeVisible();
+  }
+  await expect(about.getByRole("list", { name: "Certifications" }).locator("li li")).toHaveCount(9);
+});
+
+test("education and languages present", async ({ page }) => {
+  await page.goto("/");
+  const about = page.locator("#about");
+  for (const text of [
+    "Singidunum University",
+    "BSc Software and Information Engineering",
+    "Serbian",
+    "English",
+    "French",
+  ]) {
+    await expect(about).toContainText(text);
+  }
+});
+
+test("contact gives email, GitHub, LinkedIn, CV and location", async ({ page }) => {
+  await page.goto("/");
+  const contact = page.locator("#contact");
+  await expect(contact.getByRole("link", { name: "ivan@ivanpesic.net" })).toHaveAttribute(
+    "href",
+    "mailto:ivan@ivanpesic.net",
+  );
+  await expect(contact.getByRole("link", { name: "GitHub", exact: true })).toBeVisible();
+  await expect(contact.getByRole("link", { name: "LinkedIn", exact: true })).toBeVisible();
+  await expect(contact.getByRole("link", { name: "CV (PDF)" })).toHaveAttribute("href", "/cv.pdf");
+  await expect(contact).toContainText("Niš, Serbia");
+});
+
+test("sections appear in order", async ({ page }) => {
+  await page.goto("/");
+  const ids = await page.locator("main section[id]").evaluateAll((els) => els.map((e) => e.id));
+  expect(ids).toEqual(["experience", "client-work", "projects", "about", "contact"]);
+});
